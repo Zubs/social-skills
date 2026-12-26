@@ -2,7 +2,7 @@
 
 Usage: tune.py <cues.json> <output.wav>
 cues.json: {"duration": 25.6, "bpm": 112.5, "keys": [0.5], "clicks": [7.3], "chimes": [10.6], "muffle": [[13.4, 15.7]]}
-Only duration is required. Times are in seconds. muffle dulls the music between two times.
+Only duration is required. For a different tune, add "chords": four lists of five MIDI notes, lowest first. Times are in seconds. muffle dulls the music between two times.
 """
 import json
 import sys
@@ -11,11 +11,10 @@ import numpy as np
 import soundfile
 
 RATE = 48000
-CHORDS = [
-    [45, 52, 60, 64, 67], [41, 48, 57, 60, 64], [48, 55, 60, 64, 71], [43, 50, 59, 62, 69],
-]
-
 cues = json.load(open(sys.argv[1]))
+CHORDS = cues.get("chords", [
+    [45, 52, 60, 64, 67], [41, 48, 57, 60, 64], [48, 55, 60, 64, 71], [43, 50, 59, 62, 69],
+])
 LENGTH = cues["duration"]
 BEAT = 60 / cues.get("bpm", 112.5)
 BARS = max(1, round(LENGTH / (4 * BEAT)))

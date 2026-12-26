@@ -52,7 +52,7 @@ work/render work-page/video.html 1 2 2.5 stills
 }
 ```
 
-All times are in seconds, and only `duration` is required. `keys` and `clicks` add a tap, `chimes` a short rising sound, and `muffle` dulls the music between two times.
+All times are in seconds, and only `duration` is required. `keys` and `clicks` add a tap, `chimes` a short rising sound, and `muffle` dulls the music between two times. For a different tune, change `bpm` or add `chords`: four lists of five MIDI notes, lowest first. The third chord ends the tune.
 
 ## Scene helpers
 
