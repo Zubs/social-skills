@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Short video</title>
+<style>
+:root { --bg: #131313; --surface: #1f1f1f; --border: #3d3d3d; --fg: #ededeb; --muted: #a3a3a0; --accent: #7aa2ff; --font: system-ui, sans-serif; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+body { position: relative; color: var(--fg); font-family: var(--font); }
+.layer { position: absolute; inset: 0; }
+.caption { position: absolute; left: 64px; right: 64px; top: 232px; font-size: 104px; line-height: 112px; font-weight: 650; letter-spacing: -0.04em; }
+.caption span { display: inline-block; margin-right: 0.24em; }
+.caption .key { color: var(--accent); }
+.frame { position: absolute; left: 32px; top: 520px; width: 1016px; height: 1080px; overflow: hidden; border-radius: 36px; background: var(--surface); box-shadow: 0 0 0 2px var(--border), 0 40px 100px #000c; }
+.shot { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.shot img { position: absolute; left: 0; top: 0; }
+.end { position: absolute; left: 64px; right: 64px; top: 640px; text-align: center; font-size: 124px; font-weight: 650; }
+.end p { margin-top: 48px; font-size: 56px; font-weight: 400; color: var(--muted); }
+#cursor { position: absolute; left: 0; top: 0; width: 150px; height: 150px; transform-origin: 20px 14px; opacity: 0; filter: drop-shadow(0 10px 16px #000a); }
+</style>
+<body>
+<div id="one" class="layer"><div class="caption" id="oneCaption"></div><div class="frame"><div class="shot" id="oneShot"></div></div></div>
+<div id="end" class="layer"><div class="end">Product<p>One clear call to action</p></div></div>
+<svg id="cursor" viewBox="0 0 150 150"><path d="M20 14 L20 118 L48 92 L66 134 L88 124 L70 84 L108 82 Z" fill="#0b0b0b" stroke="#fff" stroke-width="9" stroke-linejoin="round"/></svg>
+<script src="kit.js"></script>
+<script src="scenes.js"></script>
+</body>
+</html>

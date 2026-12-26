@@ -1,0 +1,10 @@
+{
+  "name": "social-skills",
+  "version": "1.0.0",
+  "description": "Write social posts for each platform, and make short videos based on what already works in your niche.",
+  "author": { "name": "Zubair Idris Aweda", "url": "https://github.com/Zubs" },
+  "homepage": "https://github.com/Zubs/social-skills",
+  "repository": "https://github.com/Zubs/social-skills",
+  "license": "MIT",
+  "keywords": ["social-media", "video", "reels", "marketing", "content"]
+}

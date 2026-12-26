@@ -1,0 +1,12 @@
+{
+  "name": "zubs",
+  "description": "Claude Code skills by Zubair Idris Aweda",
+  "owner": { "name": "Zubair Idris Aweda" },
+  "plugins": [
+    {
+      "name": "social-skills",
+      "source": "./",
+      "description": "Write social posts for each platform, and make short videos based on what already works in your niche."
+    }
+  ]
+}
