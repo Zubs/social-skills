@@ -1,6 +1,6 @@
 {
   "name": "zubs",
-  "description": "Claude Code skills by Zubair Idris Aweda",
+  "description": "Agent skills by Zubair Idris Aweda",
   "owner": { "name": "Zubair Idris Aweda" },
   "plugins": [
     {

@@ -22,13 +22,12 @@ One 1080x1350 set usually serves LinkedIn, X and Instagram. Make more sizes only
 
 ## Rendering
 
-On a Mac, the `short-video` skill's renderer makes stills too. It sits beside this skill's own folder, so `<skills>` below is the folder that holds both. The page needs `<script>function render() {}</script>`:
+The `short-video` skill's renderer makes stills too, on Windows, macOS and Linux. It sits beside this skill's own folder, so `<skills>` below is the folder that holds both. It needs Chrome, Edge or Chromium, and `<python>` is a Python with `websocket-client` installed (ask before installing). The page needs `<script>function render() {}</script>`:
 
-```bash
-swiftc -O <skills>/short-video/scripts/render.swift -o <work>/render
-<work>/render <page.html> 1 0 1 <folder> 1080 1350
+```text
+<python> <skills>/short-video/scripts/render.py <page.html> 1 0 1 <folder> 1080 1350
 ```
 
-It saves `00.00.png`; rename it. Elsewhere, use a browser tool's screenshot or Playwright if it is already installed.
+It saves `00.00.png`; rename it. If it cannot run, use a browser tool's screenshot or Playwright if it is already installed.
 
 Then open every image and check for clipped text, wrong fonts, spelling, and private data. Write alt text that says what it shows, including the words in it.

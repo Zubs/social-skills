@@ -7,7 +7,7 @@ description: Research and make a short social video for one or more platforms (I
 
 The value of this skill is in the order: learn what already works in the niche, agree one format with the user, then make it. A video made before the research is a guess, and remaking one costs far more than asking.
 
-Scripts are in `scripts/`, a working starter in `assets/starter/`. The renderer and window recorder need macOS with Xcode's command line tools, plus ffmpeg. The tune needs Python with numpy and soundfile. Check what is present first, and ask before installing anything.
+Scripts are in `scripts/`, a working starter in `assets/starter/`. They run on Windows, macOS and Linux, and need Python 3.9 or newer with `numpy`, `soundfile` and `websocket-client`, plus ffmpeg and Chrome, Edge or Chromium. Check what is present first, and ask before installing anything. Paths here are relative to this skill's folder.
 
 ## 1. Settle the brief
 
@@ -54,7 +54,7 @@ Look at still frames before rendering the whole video.
 
 ## 5. Check and hand over
 
-Run `scripts/check.sh` and look at the sheet it makes. Look at the frames around each scene change too. Confirm:
+Run `scripts/check.py` and look at the sheet it makes. If you cannot view images, say so and ask the user to check it against this list. Look at the frames around each scene change too. Confirm:
 
 - size, length and file size fit every requested platform
 - no blank frames, clipped captions, or text under the platform's own buttons

@@ -11,7 +11,7 @@ import numpy as np
 import soundfile
 
 RATE = 48000
-cues = json.load(open(sys.argv[1]))
+cues = json.load(open(sys.argv[1], encoding="utf-8"))
 CHORDS = cues.get("chords", [
     [45, 52, 60, 64, 67], [41, 48, 57, 60, 64], [48, 55, 60, 64, 71], [43, 50, 59, 62, 69],
 ])

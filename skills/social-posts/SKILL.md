@@ -41,7 +41,7 @@ Read `references/images.md`. Use the project's own colours, fonts and logo when 
 
 ## 4. Video, if wanted
 
-Call the `short-video` skill with the Skill tool (installed as a plugin, its name is `social-skills:short-video`), and pass on the platforms, product, goal, facts, brand files and date so it does not ask again. It researches the niche and waits for the user to approve a format before making anything, so say that up front.
+Load the `short-video` skill the way your agent loads skills (installed as a Claude Code plugin, its name is `social-skills:short-video`). If your agent has no way to load one, read `../short-video/SKILL.md` and follow it. Pass on the platforms, product, goal, facts, brand files and date so it does not ask again. It researches the niche and waits for the user to approve a format before making anything, so say that up front.
 
 Draft the text while the format is being agreed, but finish it after the video exists, so that both show the same things. If that skill is not available, say so and offer images instead.
 
