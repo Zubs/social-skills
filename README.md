@@ -1,4 +1,4 @@
-# Social skills for Claude Code
+# Social skills for AI agents
 
 Two skills that take you from "we should post about this" to a post you can copy, with pictures or a video if you want them.
 
@@ -7,40 +7,62 @@ Two skills that take you from "we should post about this" to a post you can copy
 | [`social-posts`](skills/social-posts/SKILL.md) | Writes a separate post for each platform you name, with images in your project's own style if you want them. Calls `short-video` when the post needs a video |
 | [`short-video`](skills/short-video/SKILL.md) | Studies what works in your niche, recommends one format, then makes an original video with your real product |
 
+They work in OpenCode, Claude Code, Codex, Gemini CLI, Cursor and other agents that read `SKILL.md` files, on Windows, macOS and Linux.
+
 Neither skill posts anything. You get drafts and files, and you decide what goes out.
 
 ## Install
 
-In Claude Code:
+**Any agent**, with [Node.js](https://nodejs.org):
+
+```bash
+npx skills add Zubs/social-skills --global
+```
+
+It asks which agents to install for. To choose yourself, add `--agent opencode`, `--agent codex` and so on. Leave out `--global` to install for one project only.
+
+**Claude Code**, as a plugin:
 
 ```text
 /plugin marketplace add Zubs/social-skills
 /plugin install social-skills@zubs
 ```
 
-Or copy the skills yourself, for every project on your computer:
+**By hand**, without Node.js. `~/.agents/skills` is read by OpenCode, Codex, Gemini CLI, Cursor and others. For Claude Code, use `~/.claude/skills`.
+
+macOS and Linux:
 
 ```bash
 git clone https://github.com/Zubs/social-skills.git
-mkdir -p ~/.claude/skills
-cp -R social-skills/skills/* ~/.claude/skills/
+mkdir -p ~/.agents/skills
+cp -R social-skills/skills/* ~/.agents/skills/
 ```
+
+Windows, in PowerShell:
+
+```powershell
+git clone https://github.com/Zubs/social-skills.git
+New-Item -ItemType Directory -Force "$HOME/.agents/skills"
+Copy-Item -Recurse -Force social-skills/skills/* "$HOME/.agents/skills/"
+```
+
+Restart your agent afterwards if it does not see the skills.
 
 Keep both folders side by side, because `social-posts` uses the video skill's renderer for images.
 
 ## Use
 
-Ask in your own words, or call a skill by name. Installed as a plugin, the names start with `social-skills:`.
+Ask in your own words, in any agent:
 
 ```text
-/social-skills:social-posts Announce our new export feature on LinkedIn, X and Instagram
+Announce our new export feature on LinkedIn, X and Instagram
 
-/social-skills:social-posts Launch post for LinkedIn and Instagram, with three images in our brand style
+Launch post for LinkedIn and Instagram, with three images in our brand style
 
-/social-skills:short-video A 25 second video of our booking app for Reels and TikTok
+Make a 25 second video of our booking app for Reels and TikTok
 ```
 
-If you copied the folders instead, use `/social-posts` and `/short-video`.
+If your agent does not pick the skill up, name it: "use the social-posts skill". In Claude Code you can also type `/social-posts` and `/short-video`, or `/social-skills:social-posts` and `/social-skills:short-video` if you installed the plugin.
 
 ## How the video skill works
 
@@ -54,24 +76,26 @@ It ranks videos by likes per 100 views as well as by views, because views can be
 
 ## Requirements
 
-Writing posts needs only Claude Code. The rest depends on what you ask for:
+Writing posts needs only your agent. The rest depends on what you ask for:
 
 | For | You need |
 |---|---|
-| Research | A browser tool Claude can use, such as Claude in Chrome |
-| Images and video | macOS with Xcode's command line tools (`xcode-select --install`) |
-| Video | [ffmpeg](https://ffmpeg.org) (`brew install ffmpeg`) |
-| The tune | Python 3 with `numpy` and `soundfile` (`pip install -r requirements.txt`) |
+| Research | A browser tool your agent can use, such as the free [Playwright MCP server](https://github.com/microsoft/playwright-mcp) or Claude in Chrome |
+| Images | Python 3.9 or newer with `websocket-client`, and Chrome, Edge or Chromium |
+| Video and the tune | The same, plus `numpy`, `soundfile` and [ffmpeg](https://ffmpeg.org) |
+| Recording an app's window | macOS: Xcode's command line tools (`xcode-select --install`). Linux: X11 and `xdotool`. Windows: nothing more |
 
-There is no Windows or Linux renderer yet. On those, the skills can still research, plan and write.
+`pip install -r requirements.txt` gets the Python packages. For ffmpeg, use `brew install ffmpeg`, `winget install ffmpeg` or `sudo apt install ffmpeg`.
 
 ## Good to know
 
 - **"Top 10" means the most viewed of the recent videos a page shows.** Instagram shows about 45 reels when you are signed out. LinkedIn hides views, and X shows few posts.
 - **Research opens public profiles in a browser.** Platforms have their own terms on automated visits. Read them, and decide what is right for you.
 - **It borrows ideas, not content.** The skill is told never to copy another video's footage, music or words.
-- **Claude can't hear.** It checks loudness and timing. Listen before you post.
+- **The model matters.** The skills are long instructions with several steps, and checking frames needs a model that can see images. Small free models may skip steps, so look at the result yourself.
+- **Agents can't hear.** They check loudness and timing. Listen before you post.
 - **The first recording may ask for permission.** macOS asks before an app can record the screen.
+- **Wayland has no window recording.** On Linux it needs X11. Rendering works on both.
 - **Platform limits change.** The notes in `references/platforms.md` are a guide.
 
 ## Documentation
@@ -83,15 +107,15 @@ There is no Windows or Linux renderer yet. On those, the skills can still resear
 
 ## Contributing
 
-Issues and pull requests are welcome. The most useful ones are a renderer for Windows and Linux, fixes when a site changes and a research script stops working, and corrections to platform limits.
+Issues and pull requests are welcome. The most useful ones are fixes when a site changes and a research script stops working, and corrections to platform limits.
 
-Before a pull request, run:
+If you changed a script, run the smoke test, which builds a short video and a still. GitHub runs it on Windows, macOS and Linux too.
 
 ```bash
-claude plugin validate . --strict
+python tests/smoke.py
 ```
 
-If you changed a script, build the starter video too, as shown in [Video tools](docs/video-tools.md).
+If you have Claude Code and changed the plugin files, also run `claude plugin validate . --strict`.
 
 ## Licence
 

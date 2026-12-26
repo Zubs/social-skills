@@ -1,42 +1,55 @@
 # Video tools
 
-The `short-video` skill runs these for you. They also work on their own. Run the commands from the repository's root.
+The `short-video` skill runs these for you. They also work on their own. Run the commands from the repository's root. They need Python 3.9 or newer, ffmpeg, and Chrome, Edge or Chromium.
 
 ## Build the starter video
 
+On macOS and Linux:
+
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+source .venv/bin/activate
+pip install -r requirements.txt
 cp -R skills/short-video/assets/starter work-page
-skills/short-video/scripts/build.sh work-page/video.html work-page/cues.json work out.mp4 .venv/bin/python
+python skills/short-video/scripts/build.py work-page/video.html work-page/cues.json work out.mp4
+```
+
+On Windows, in PowerShell:
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item -Recurse skills/short-video/assets/starter work-page
+python skills/short-video/scripts/build.py work-page/video.html work-page/cues.json work out.mp4
 ```
 
 This makes a 6 second video, `out.mp4`, and a sheet of 40 of its frames, `work/sheet.png`.
 
 ## How a video is made
 
-A web page defines `render(seconds)`, which draws that exact moment. `render.swift` calls it for each frame, photographs the page and passes the picture to ffmpeg. Nothing plays in real time, so a slow computer gives the same video as a fast one.
+A web page defines `render(seconds)`, which draws that exact moment. `render.py` opens the page in a headless browser, calls it for each frame, photographs the page and passes the picture to ffmpeg. Nothing plays in real time, so a slow computer gives the same video as a fast one.
 
 Everything on the page must come from the time alone. CSS animations, transitions and timers will not render correctly.
 
 ## Scripts
 
+Run the Python ones with `python skills/short-video/scripts/<name>`. The renderer looks for Chrome, Edge or Chromium in the usual places; set `BROWSER_PATH` to use another.
+
 | Script | Use |
 |---|---|
-| `build.sh <page> <cues.json> <work> <output.mp4> [python [width height]]` | Makes the tune, renders in two halves, joins them and checks the result |
-| `render.swift` | `render <page> <fps> <start> <end> <output.mov or folder> [width height]`. With a folder it saves single PNG frames |
+| `build.py <page> <cues.json> <work> <output.mp4> [width height]` | Makes the tune, renders in two halves, joins them and checks the result |
+| `render.py <page> <fps> <start> <end> <output.mov or folder> [width height]` | Renders part of a video. With a folder it saves single PNG frames |
 | `tune.py <cues.json> <output.wav>` | Makes an original tune with sound effects |
-| `check.sh <video> <sheet.png>` | Prints size, length, loudness and black frames, and makes the sheet |
-| `record-window.sh <app name> <folder>` | Saves a sharp picture of an app's window each time it changes. `touch <folder>/stop` ends it |
+| `check.py <video> <sheet.png>` | Prints size, length, loudness and black frames, and makes the sheet |
+| `record-window.py <window> <folder>` | Saves a sharp picture of a window each time it changes. `<window>` is the app's name on macOS, and part of the title on Windows and Linux. A file called `stop` in the folder ends it |
 | `instagram-top-reels.js` | Run in a page like `instagram.com/<account>/reels/`. Returns followers and the most viewed reels it can see |
 | `frame-sheet.js` | Run in a page with a video. Draws ten moments of it on one sheet, over the page |
 
 Check a few frames before a full render:
 
 ```bash
-mkdir -p stills
-swiftc -O skills/short-video/scripts/render.swift -o work/render
-work/render work-page/video.html 1 2 2.5 stills
+python skills/short-video/scripts/render.py work-page/video.html 1 2 2.5 stills
 ```
 
 ## The cues file
