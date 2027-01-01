@@ -22,9 +22,9 @@ Find these in the request, the conversation and the repository before asking. As
 
 Read `references/research.md` and follow it: 10 accounts per niche, the top 10 videos of each, then a close look at the strongest. Do this even when the user shared a video they like; treat theirs as one more candidate.
 
-If a recent research file for the same niches exists in the project (under about two months old), use it, say so, and refresh only what is needed.
+Never read stale research. Earlier research is stale when it is more than 7 days old. Judge its age from the date in the file name, before opening it, and treat a file with no date in its name as stale. Do not open, search, quote or build on a stale file, even to compare or to save time: research again from scratch. If research for the same niches is 7 days old or less, use it, say so, and refresh only what is needed.
 
-Save the findings as a file in the project where its planning or marketing notes live, such as `video-research.md`. The user will want them for the next video.
+Save the findings as a file in the project where its planning or marketing notes live, with the date the research was done in its name, such as `video-research-2026-01-31.md`. Start a new file for new research and leave older ones alone. If you refresh only part of a file, keep its original date, so the rest does not pass as new.
 
 ## 3. Recommend one, then stop
 
